@@ -1,0 +1,52 @@
+# Python cache/build artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# Tooling cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# IDE/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets and local overrides
+.env
+.env.*
+!.env.example
+
+# Runtime data
+*.log
+logs/
+data/app.db
+data/*.db
+
+# Generated media outputs
+data/images/**/*.png
+data/images/**/*.jpg
+data/images/**/*.jpeg
+data/images/**/*.webp
+
+# Temporary files
+*.tmp
+*.temp

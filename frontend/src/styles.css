@@ -1,0 +1,127 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0e1117;
+  color: #e8edf5;
+}
+
+.app-layout {
+  max-width: 980px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  gap: 12px;
+  padding: 20px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.env-badge {
+  font-size: 0.8rem;
+  color: #9ab0cb;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.controls select,
+.controls input,
+.composer textarea {
+  background: #151b24;
+  color: #e8edf5;
+  border: 1px solid #2f3f56;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.controls button,
+.composer button {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #4a7dff;
+  color: #fff;
+  cursor: pointer;
+}
+
+.controls a {
+  color: #89b4ff;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.chat-panel {
+  background: #121822;
+  border: 1px solid #2b3648;
+  border-radius: 12px;
+  padding: 12px;
+  overflow-y: auto;
+  min-height: 460px;
+  max-height: 68vh;
+}
+
+.empty {
+  color: #9ab0cb;
+}
+
+.bubble {
+  max-width: 80%;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  line-height: 1.5;
+}
+
+.bubble.user {
+  margin-left: auto;
+  background: #26489b;
+}
+
+.bubble.ai {
+  margin-right: auto;
+  background: #1f2838;
+}
+
+.bubble img {
+  margin-top: 8px;
+  width: 100%;
+  border-radius: 8px;
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.composer textarea {
+  resize: vertical;
+  min-height: 70px;
+  max-height: 180px;
+}
+
+.error {
+  color: #ff8a8a;
+  font-size: 0.9rem;
+}

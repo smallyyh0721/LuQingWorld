@@ -1,0 +1,34 @@
+{
+  "variants": [
+    {
+      "variant_id": "hana",
+      "file": "hana.json",
+      "label": "鑺遍煶 (Hana)",
+      "focus": "playful, energetic"
+    },
+    {
+      "variant_id": "mia",
+      "file": "mia.json",
+      "label": "Mia",
+      "focus": "calm, nurturing"
+    },
+    {
+      "variant_id": "natsuki",
+      "file": "natsuki.json",
+      "label": "Natsuki",
+      "focus": "sporty, flirty"
+    },
+    {
+      "variant_id": "reika",
+      "file": "reika.json",
+      "label": "Reika",
+      "focus": "mysterious, confident"
+    },
+    {
+      "variant_id": "yuki",
+      "file": "yuki.json",
+      "label": "Yuki",
+      "focus": "gentle, scenic"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Eve Chat</title>
+  <link rel="stylesheet" href="/web-assets/chat.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <main class="layout">
+    <section class="control-card">
+      <h1>Project Eve</h1>
+      <p class="subtitle">Chat directly with your AI girl</p>
+
+      <label for="userId">User ID</label>
+      <input id="userId" type="text" />
+
+      <label for="personaSelect">Persona</label>
+      <select id="personaSelect"></select>
+
+      <div class="action-row">
+        <button id="connectBtn" class="btn-primary">Connect</button>
+        <button id="clearBtn" class="btn-ghost">Clear</button>
+      </div>
+
+      <div class="status-panel">
+        <div><span>Status</span><strong id="statusText">Idle</strong></div>
+        <div><span>Affection</span><strong id="affectionText">--</strong></div>
+        <div><span>Relationship</span><strong id="relationshipText">--</strong></div>
+      </div>
+
+      <div class="scene-panel">
+        <h3>Scenes & Photos</h3>
+        <div class="scene-grid">
+          <button type="button" class="btn-ghost scene-btn" data-scenario="bathroom_selfie">浴室照</button>
+          <button type="button" class="btn-ghost scene-btn" data-scenario="private_photo">私密照</button>
+          <button type="button" class="btn-ghost scene-btn" data-scenario="private_photo" data-r15="1">R15</button>
+          <button type="button" class="btn-ghost scene-btn" data-scenario="travel">旅行照</button>
+          <button type="button" class="btn-ghost scene-btn" data-scenario="cooking">料理照</button>
+          <button type="button" class="btn-ghost scene-btn" data-scenario="morning_greeting">早安照</button>
+        </div>
+        <div class="private-scene-row">
+          <label for="privateStyleSelect">Private style</label>
+          <select id="privateStyleSelect" class="scene-select" aria-label="Private photo style">
+            <option value="home">家中</option>
+            <option value="night">夜晚</option>
+            <option value="cafe">咖啡店</option>
+            <option value="boyfriend_shirt">R15 Boyfriend Shirt</option>
+            <option value="office_lady">R15 Office Lady</option>
+            <option value="sailor_uniform">R15 Sailor Uniform</option>
+            <option value="maid_cosplay">R15 Maid Cosplay</option>
+            <option value="cheerleader">R15 Cheerleader</option>
+            <option value="lingerie_robe">R15 Lingerie + Robe</option>
+            <option value="gym_after">R15 After Gym</option>
+            <option value="wet_shirt">R15 Wet Shirt</option>
+            <option value="stockings_heels">R15 Stockings + Heels</option>
+            <option value="late_night_sofa">R15 Late Night Sofa</option>
+            <option value="beach_bikini">R15 Beach Bikini</option>
+            <option value="latin_dance">R15 Latin Dance</option>
+            <option value="yoga_room">R15 Yoga Room</option>
+          </select>
+          <label for="privateEnvironmentSelect">Environment</label>
+          <select id="privateEnvironmentSelect" class="scene-select" aria-label="R15 environment">
+            <option value="">Auto (by preset)</option>
+            <option value="beach">Beach</option>
+            <option value="photo_studio">Photo Studio</option>
+            <option value="street">Street</option>
+            <option value="bathroom">Bathroom</option>
+            <option value="changing_room">Changing Room</option>
+            <option value="bedroom">Bedroom</option>
+            <option value="living_room_night">Living Room Night</option>
+            <option value="gym">Gym</option>
+            <option value="backstage_corridor">Backstage Corridor</option>
+            <option value="office_lounge">Office Lounge</option>
+          </select>
+        </div>
+        <button id="proactiveBtn" class="btn-ghost" type="button">Proactive story</button>
+      </div>
+
+      <div class="debug-panel">
+        <h3>Dev Test</h3>
+        <label for="testAffectionInput">Affection (0-100)</label>
+        <input id="testAffectionInput" type="number" min="0" max="100" step="1" placeholder="e.g. 85" />
+        <label for="testRelationshipSelect">Relationship Stage</label>
+        <select id="testRelationshipSelect">
+          <option value="">Auto by affection</option>
+        </select>
+        <button id="applyStateBtn" class="btn-ghost" type="button">Apply Test State</button>
+        <label for="imageUploadInput">Upload image</label>
+        <input id="imageUploadInput" type="file" accept="image/png,image/jpeg,image/webp" />
+        <button id="sendImageBtn" class="btn-ghost" type="button">Send Image</button>
+        <label for="voicePreviewInput">Voice preview text</label>
+        <input id="voicePreviewInput" type="text" placeholder="Type text for TTS preview" />
+        <button id="voicePreviewBtn" class="btn-ghost" type="button">Test Voice</button>
+        <audio id="voicePreviewPlayer" controls preload="none"></audio>
+      </div>
+
+      <div class="queue-panel">
+        <h3>Queue Debug</h3>
+        <div class="queue-block">
+          <span>Chat Queue</span>
+          <pre id="userQueueDebug" class="queue-output">empty</pre>
+        </div>
+        <div class="queue-block">
+          <span>AI Processing</span>
+          <pre id="aiQueueDebug" class="queue-output">idle</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="chat-card">
+      <header class="chat-header">
+        <h2 id="chatTitle">No persona selected</h2>
+      </header>
+
+      <div id="historyControls" class="history-controls hidden">
+        <button id="expandHistoryBtn" type="button" class="history-toggle">Show earlier messages</button>
+        <span id="historyMeta" class="history-meta"></span>
+      </div>
+
+      <div id="messages" class="messages"></div>
+
+      <form id="composer" class="composer">
+        <textarea id="messageInput" placeholder="Say something..." rows="2"></textarea>
+        <div class="composer-actions">
+          <button id="sendBtn" type="submit" class="btn-primary">Send</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="/web-assets/chat.js"></script>
+</body>
+</html>
